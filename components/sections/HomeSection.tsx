@@ -1,6 +1,7 @@
 import Image from "next/image";
 import GithubActivity from "@/components/GithubActivity";
 import MusicStatus from "@/components/MusicStatus";
+import avatar from "@/public/avatar.png";
 
 export default function HomeSection() {
   return (
@@ -33,7 +34,7 @@ export default function HomeSection() {
         <div className="hero-portrait">
           <div className="portrait-frame">
             <Image
-              src="/avatar.jpg"
+              src={avatar}
               alt="Flysoft 的 GitHub 头像"
               width={224}
               height={224}

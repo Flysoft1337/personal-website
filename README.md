@@ -38,7 +38,7 @@ npm start
 
 项目页目前收录 RoamHub、Modern Image Viewer 和 frp-nest-panel。
 
-`public/avatar.jpg` 来自原有 GitHub 公开头像，已保存为本地资源，避免头像 CDN 超时影响首屏。更换头像时同步更新此文件。
+`public/avatar.png` 是 GitHub 公开头像的本地副本。更换头像时同步更新此文件，构建会为新图片生成新的资源地址。
 
 ## 数据接口
 
