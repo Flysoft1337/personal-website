@@ -10,9 +10,7 @@ export default function HomeSection() {
         <div className="hero-copy">
           <h1 id="home-title">
             你好，我是{" "}
-            <span>
-              Flysoft<span className="hero-period">。</span>
-            </span>
+            <span>Flysoft</span>
           </h1>
           <p className="hero-description">
             我主要用 TypeScript 做 Web 全栈开发，也写 Windows 工具。这里可以看到我做过的项目、最近的 GitHub 动态和本周常听的歌。
