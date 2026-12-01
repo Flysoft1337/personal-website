@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:feeds": "node --test scripts/test-feeds.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

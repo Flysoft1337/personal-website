@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -13,22 +13,33 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#090b10",
+};
+
+const description = "我主要用 TypeScript 做 Web 全栈开发，也写 Windows 工具。";
+
 export const metadata: Metadata = {
   title: "Flysoft — Full-Stack Developer",
-  description: "全栈开发者，写 TypeScript，做全栈，偶尔钻进内核里折腾。",
+  description,
   keywords: ["Flysoft", "Full-Stack", "TypeScript", "Next.js", "Developer"],
   authors: [{ name: "Flysoft", url: "https://flysoft.top" }],
   creator: "Flysoft",
   metadataBase: new URL("https://flysoft.top"),
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
+    locale: "zh_CN",
     url: "https://flysoft.top",
     title: "Flysoft — Full-Stack Developer",
-    description: "全栈开发者，写 TypeScript，做全栈，偶尔钻进内核里折腾。",
+    description,
     siteName: "Flysoft",
     images: [
       {
-        url: "/og.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Flysoft — Full-Stack Developer",
@@ -38,8 +49,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Flysoft — Full-Stack Developer",
-    description: "全栈开发者，写 TypeScript，做全栈，偶尔钻进内核里折腾。",
-    images: ["/og.png"],
+    description,
+    images: ["/opengraph-image"],
   },
 };
 
@@ -49,7 +60,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="zh-CN"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
       <body className="min-h-screen">
         {children}
         <Analytics />
